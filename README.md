@@ -12,7 +12,9 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1D9E75" alt="MIT license"></a>
 </p>
 
-> 本仓库的 `installer` 分支包含 **SwiftUI 重写版** 与 **SwiftUI 创作的 DMG 安装器**。
+> - **`main` 分支**：SwiftUI 重写版主程序（macOS + iOS）
+> - **`installer` 分支**：主程序 + **SwiftUI 创作的 DMG 安装器**源码（`swift/Scripts/DMGBackground.swift`、`swift/Scripts/build-dmg.sh`）
+>
 > 原 C# / Avalonia 实现（`src/`、`tests/`、`installer/` 等）保留作参考；新版本全部位于 [`swift/`](swift)。
 
 ## 特性
@@ -61,8 +63,8 @@ swift/
 ├── FileeKitTests/               # 单元测试（10 项）
 └── Scripts/
     ├── GenerateAssets.swift     # CoreGraphics 生成 App 图标与 FileeIcon.icns
-    ├── DMGBackground.swift      # SwiftUI 渲染 DMG 拖拽引导背景（Liquid Glass 风格）
-    └── build-dmg.sh             # 一键构建并打包 DMG 安装器
+    ├── DMGBackground.swift      # （installer 分支）SwiftUI 渲染 DMG 拖拽引导背景
+    └── build-dmg.sh             # （installer 分支）一键构建并打包 DMG 安装器
 ```
 
 仓库根目录其余内容（`src/`、`tests/`、`installer/`、`docs/` 等）为上游原始 C# 实现，保留作参考。
@@ -82,9 +84,12 @@ open Filee.xcodeproj
 
 App 图标资源会在构建前由 `Scripts/GenerateAssets.swift` 自动生成（也可手动执行 `swift Scripts/GenerateAssets.swift`）。
 
-## 构建 DMG 安装器
+## 构建 DMG 安装器（`installer` 分支）
+
+安装器源码位于 `installer` 分支，切换到该分支后执行：
 
 ```bash
+git checkout installer
 cd swift
 bash Scripts/build-dmg.sh
 ```
