@@ -214,7 +214,9 @@ struct RenderDMGBackground {
         let args = CommandLine.arguments
         let outputPath = args.count > 1 ? args[1] : "background.png"
         let renderer = ImageRenderer(content: DMGBackgroundView())
-        renderer.scale = 2
+        // Finder draws icon-view background pictures at 1 image pixel = 1 point,
+        // so render at 660×420 (not @2x) to match the 660×420 window exactly.
+        renderer.scale = 1
         renderer.proposedSize = ProposedViewSize(width: 660, height: 420)
         guard let cgImage = renderer.cgImage else {
             fputs("Failed to render DMG background\n", stderr)
