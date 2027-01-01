@@ -16,7 +16,7 @@ extension Color {
         case 6:
             r = Double((value >> 16) & 0xFF) / 255
             g = Double((value >> 8) & 0xFF) / 255
-            b = Double((value & 0xFF)) / 255
+            b = Double(value & 0xFF) / 255
             a = 1
         default:
             r = 0.498; g = 0.467; b = 0.867; a = 1
