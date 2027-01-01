@@ -117,7 +117,7 @@
 "nav.theme" = "主题";
 "nav.toolbar" = "环形工具栏";
 "permission.body" = "要在访达拖动文件时唤出环形菜单（以及用 Tab 或滚轮翻转），Filee 需要辅助功能权限。你也可以直接把文件拖到本窗口，无需任何权限。";
-"permission.footnote" = "系统设置 › 隐私与安全 › 辅助功能";
+"permission.footnote" = "系统设置 › 隐私与安全性 › 辅助功能";
 "permission.granted" = "已获得辅助功能权限";
 "permission.not_granted" = "尚未获得辅助功能权限";
 "permission.open_settings" = "打开系统设置";
